@@ -1,4 +1,4 @@
-# final-gpt
+# Mini-GPT
 
 A from-scratch PyTorch implementation of a **decoder-only GPT (Generative Pre-trained Transformer)** language model (~13.7M parameters), complete with GPT-2 BPE tokenization, causal multi-head self-attention, a custom training loop, and autoregressive text generation.
 
