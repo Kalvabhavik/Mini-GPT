@@ -4,30 +4,7 @@ A from-scratch PyTorch implementation of a **decoder-only GPT (Generative Pre-tr
 
 ---
 
-## Table of Contents
 
-- [Project Structure & Contents](#project-structure--contents)
-- [Model Specifications](#model-specifications)
-- [GPT Decoder-Only Architecture: Every Concept Explained](#gpt-decoder-only-architecture-every-concept-explained)
-  - [1. Why Decoder-Only?](#1-why-decoder-only)
-  - [2. Subword Tokenization (GPT-2 BPE)](#2-subword-tokenization-gpt-2-bpe)
-  - [3. Token Embeddings & Learned Positional Embeddings](#3-token-embeddings--learned-positional-embeddings)
-  - [4. Scaled Dot-Product Self-Attention (`Head`)](#4-scaled-dot-product-self-attention-head)
-  - [5. Causal Masking (Autoregressive Constraint)](#5-causal-masking-autoregressive-constraint)
-  - [6. Multi-Head Attention (`MultiHeadAttention`)](#6-multi-head-attention-multiheadattention)
-  - [7. Position-Wise Feed-Forward Network (`FeedForward`)](#7-position-wise-feed-forward-network-feedforward)
-  - [8. Pre-LayerNorm & Residual Connections (`Block`)](#8-pre-layernorm--residual-connections-block)
-  - [9. Language Modeling Head & Cross-Entropy Loss](#9-language-modeling-head--cross-entropy-loss)
-  - [10. Autoregressive Generation & Multinomial Sampling](#10-autoregressive-generation--multinomial-sampling)
-- [How It Was Implemented (Step-by-Step)](#how-it-was-implemented-step-by-step)
-  - [Stage 1: Corpus & Tokenization (`input.txt`, `tokenizer.py`)](#stage-1-corpus--tokenization-inputtxt-tokenizerpy)
-  - [Stage 2: Batching & Next-Token Targets (`dataset.py`)](#stage-2-batching--next-token-targets-datasetpy)
-  - [Stage 3: Model Architecture & Tensor Shapes (`model.py`)](#stage-3-model-architecture--tensor-shapes-modelpy)
-  - [Stage 4: Training Loop & Evaluation (`train.py`)](#stage-4-training-loop--evaluation-trainpy)
-  - [Stage 5: Inference & Text Generation (`generate.py`)](#stage-5-inference--text-generation-generatepy)
-- [Getting Started](#getting-started)
-
----
 
 ## Project Structure & Contents
 
