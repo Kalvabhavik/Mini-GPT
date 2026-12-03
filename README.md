@@ -66,33 +66,30 @@ A from-scratch PyTorch implementation of a **decoder-only GPT (Generative Pre-tr
 
 ## GPT Decoder-Only Architecture: Every Concept Explained
 
-```text
-Input Token IDs (B, T)
-   │
-   ├──► Token Embedding (vocab_size=50257 -> 128)
-   ├──► Position Embedding (block_size=64 -> 128)
-   │
-   ▼  (tok_emb + pos_emb) -> (B, T, 128)
-┌─────────────────────────────────────────────┐
-│  Transformer Decoder Block (x 4 layers)     │
-│                                             │
-│   x ──► LayerNorm ──► Masked Multi-Head     │
-│   │                   Self-Attention (4x32) │
-│   │                         │               │
-│   └──────────── (+) ◄───────┘               │
-│                  │                          │
-│                  ▼                          │
-│   x ──► LayerNorm ──► Feed-Forward Network  │
-│   │                   (128 -> 512 -> 128)   │
-│   │                         │               │
-│   └──────────── (+) ◄───────┘               │
-└─────────────────────────────────────────────┘
-   │
-   ▼
-Final LayerNorm (128)
-   │
-   ▼
-Linear LM Head (128 -> 50257) ──► Logits (B, T, 50257)
+```mermaid
+flowchart TD
+    A["Input Token IDs (B, T)"] --> B["Token Embedding (vocab_size=50257 -> 128)"]
+    A --> C["Position Embedding (block_size=64 -> 128)"]
+    B --> D["Add Embeddings (tok_emb + pos_emb) -> (B, T, 128)"]
+    C --> D
+
+    subgraph Block ["Transformer Decoder Block (x 4 layers)"]
+        direction TB
+        E["Input x (B, T, 128)"] --> F["LayerNorm (ln1)"]
+        F --> G["Masked Multi-Head Self-Attention (4 heads x 32)"]
+        E --> H["Residual Add (+)"]
+        G --> H
+
+        H --> I["LayerNorm (ln2)"]
+        I --> J["Feed-Forward Network (128 -> 512 -> 128)"]
+        H --> K["Residual Add (+)"]
+        J --> K
+    end
+
+    D --> E
+    K --> L["Final LayerNorm (128)"]
+    L --> M["Linear LM Head (128 -> 50257)"]
+    M --> N["Logits (B, T, 50257)"]
 ```
 
 ### 1. Why Decoder-Only?
